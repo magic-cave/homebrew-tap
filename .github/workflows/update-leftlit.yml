@@ -1,0 +1,30 @@
+name: Update Leftlit
+
+# Copies the cask attached to the latest magic-cave/leftlit release. Polling keeps write access
+# inside this repository: no other repository holds a token for it.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  leftlit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Copy the cask from the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo magic-cave/leftlit --pattern leftlit.rb --output Casks/leftlit.rb --clobber
+          git add Casks/leftlit.rb
+          if git diff --cached --quiet; then
+            echo "The cask is already current"
+            exit 0
+          fi
+          version="$(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/leftlit.rb)"
+          git -c user.name="Magic Cave" -c user.email="hello@magic-cave.com" commit -m "leftlit $version"
+          git push
