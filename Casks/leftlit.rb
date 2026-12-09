@@ -1,7 +1,7 @@
 # Rendered by scripts/package-release.sh, attached to each release, and copied by magic-cave/homebrew-tap.
 cask "leftlit" do
-  version "0.1.0"
-  sha256 "21d50f6746543bebcfd350eca94c31b29a8883f6a18a3c5f8b579d4377cad9f2"
+  version "0.2.0"
+  sha256 "3752d6f12abb02dc7ce0209ae1b8e009305f9cb1aa54e5d678df7f19062f42c4"
 
   url "https://github.com/magic-cave/leftlit/releases/download/v#{version}/Leftlit-#{version}-universal.zip"
   name "Leftlit"
